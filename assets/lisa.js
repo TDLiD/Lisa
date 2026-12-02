@@ -62,9 +62,8 @@ var Music=(function(){
 
 /* ---------------- data ---------------- */
 function loadPhotos(){
-  var k="lisaP2";
-  try{var c=JSON.parse(sessionStorage[k]||"null");if(c&&c.k&&c.d)return Promise.resolve(c.d)}catch(e){}
-  return fetch("images/photos.json").then(function(r){return r.json()}).then(function(d){try{sessionStorage[k]=JSON.stringify({k:1,d:d})}catch(e){}return d});
+  /* revalidate every time (tiny file, 304 when unchanged) so new photos show up immediately */
+  return fetch("images/photos.json",{cache:"no-cache"}).then(function(r){return r.json()});
 }
 
 /* ---------------- hub (index.html) ---------------- */
